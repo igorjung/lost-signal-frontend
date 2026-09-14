@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0d0d0d;
+  --foreground: #f2e1c2;
+  --primary: #d96941;
+  --secondary: #3f593b;
+  --foreground-foreground: #1d261e;
+  --border: #1d261e;
+  --highlight: #b4d99a;
+  --error: #c94e4e;
+
+
+  --toastify-toast-width: 600px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-foreground-foreground: var(--foreground-foreground);
+  --color-border: var(--border);
+  --color-highlight: var(--highlight);
+  --color-error: var(--error);
+  --font-sans: var(--font-teachers);
+  --font-display: var(--font-julius-sans-one);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-teachers), Arial, Helvetica, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+.custom-toast-success {
+  background: var(--border) !important;
+  width: 600px !important;
+}
+
+.custom-toast-error {
+  background: var(--error) !important;
+  width: 600px !important;
+}
+
+.custom-toast-default {
+  background: var(--border) !important;
+  width: 600px !important;
+}
+.custom-toast-warning {
+  background: var(--foreground) !important;
+  width: 600px !important;
+}
+.custom-toast-info {
+  background: var(--border) !important;
+  width: 600px !important;
+}
