@@ -1,42 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0d0d0d;
-  --foreground: #f2e1c2;
-  --primary: #d96941;
-  --secondary: #3f593b;
-  --foreground-foreground: #1d261e;
-  --border: #1d261e;
-  --highlight: #b4d99a;
-  --error: #c94e4e;
+  /* Palette */
+  --gray-100: #DDDDDD;
+  --gray-600: #262626;
 
+  /* Semantic colors */
+  --background: #0D0606;
+  --highlight: #E1F2DC;
+  --success: #768C84;
+  --danger: #B55353;
 
   --toastify-toast-width: 600px;
 }
 
 @theme inline {
+  --color-gray-100: var(--gray-100);
+  --color-gray-600: var(--gray-600);
+
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-foreground-foreground: var(--foreground-foreground);
-  --color-border: var(--border);
   --color-highlight: var(--highlight);
-  --color-error: var(--error);
-  --font-sans: var(--font-teachers);
-  --font-display: var(--font-julius-sans-one);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-space-mono);
+  --font-pixel: var(--font-vt323);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-teachers), Arial, Helvetica, sans-serif;
+  outline: none;  
 }
 
 a {
@@ -44,24 +39,24 @@ a {
 }
 
 .custom-toast-success {
-  background: var(--border) !important;
+  background: var(--success) !important;
   width: 600px !important;
 }
 
 .custom-toast-error {
-  background: var(--error) !important;
+  background: var(--danger) !important;
   width: 600px !important;
 }
 
 .custom-toast-default {
-  background: var(--border) !important;
+  background: var(--gray-100) !important;
   width: 600px !important;
 }
 .custom-toast-warning {
-  background: var(--foreground) !important;
+  background: var(--gray-100) !important;
   width: 600px !important;
 }
 .custom-toast-info {
-  background: var(--border) !important;
+  background: var(--gray-100) !important;
   width: 600px !important;
 }

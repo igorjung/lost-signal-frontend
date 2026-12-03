@@ -45,7 +45,7 @@ export default function ProfilePage() {
 
   return (
     <>
-      <h1 className="font-display text-2xl/7 lg:text-5xl/14 text-primary uppercase tracking-[0.08em]">
+      <h1 className="font-sans font-bold text-2xl/7 lg:text-3xl/9 text-white uppercase tracking-[0.08em]">
         Edit Profile
       </h1>
 

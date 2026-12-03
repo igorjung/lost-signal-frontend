@@ -1,7 +1,12 @@
-import { CREATE_MATCH_ENDPOINT, JOIN_MATCH_ENDPOINT } from "@/constants/endpoint";
+import {
+  CANCEL_MATCH_ENDPOINT,
+  CREATE_MATCH_ENDPOINT,
+  JOIN_MATCH_ENDPOINT,
+} from "@/constants/endpoint";
 import axiosInstance from "@/helpers/axiosInstance";
 import handleError from "@/helpers/handleError";
 import {
+  CancelMatchResult,
   CreateMatchResponse,
   CreateMatchResult,
   JoinMatchResponse,
@@ -47,5 +52,17 @@ export async function joinMatch(matchId: string): Promise<JoinMatchResult> {
       message,
       status,
     };
+  }
+}
+
+export async function cancelMatch(matchId: string): Promise<CancelMatchResult> {
+  try {
+    const response = await axiosInstance.patch<{ message: string }>(
+      CANCEL_MATCH_ENDPOINT.replace(":id", encodeURIComponent(matchId)),
+    );
+    return { success: true, message: response.data.message, status: response.status };
+  } catch (error: unknown) {
+    const { message, status } = handleError(error);
+    return { success: false, message, status };
   }
 }

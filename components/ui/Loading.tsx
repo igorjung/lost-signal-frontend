@@ -19,7 +19,7 @@ export const LoadingDots = () => {
 export const LoadingSpinner = () => {
   return (
     <div className="flex items-center justify-center py-18 lg:py-30">
-      <div className="size-10 animate-spin rounded-full border-3 border-white border-t-transparent" />
+      <div className="size-6 animate-spin rounded-full border-3 border-white border-t-transparent" />
     </div>
   );
 };

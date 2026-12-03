@@ -13,41 +13,40 @@ const Sidebar = () => {
     {
       href: "/settings/profile",
       label: "Edit Profile",
-      iconName: "user",
+      iconName: "edit",
     },
     {
       href: "/settings/security",
       label: "Security",
-      iconName: "shield",
+      iconName: "lock",
     },
   ];
 
   return (
-    <aside className="flex flex-col gap-10 lg:gap-16">
-      <Link type="button" href="/" className="flex items-center gap-2 cursor-pointer">
-        <Image src="/icons/angle-left.svg" alt="Back" width={24} height={24} />
-        <span className="text-xl lg:text-2xl font-semibold text-white">Go Back</span>
-      </Link>
+    <aside className="flex flex-col gap-10 lg:gap-16 border-r border-highlight pr-16 lg:pr-32 pt-16">
       <nav className="flex flex-col gap-4 pl-4">
         {settingsLinks.map((link) => {
           const isActive = pathname === link.href;
 
           return (
-            <Link key={link.href} href={link.href} className="flex items-center gap-3">
-              {isActive && (
-                <Image src="/icons/angle-right.svg" alt={link.label} width={20} height={20} />
-              )}
+            <Link key={link.href} href={link.href} className="group flex items-center gap-3">
               <Image
-                src={`/icons/${link.iconName}-${isActive ? "orange" : "green"}.svg`}
+                src="/icons/chavron-right-highlight.svg"
+                alt="Chavron Right"
+                width={16}
+                height={16}
+                className="h-4 w-auto pr-2 invisible group-hover:visible group-focus:visible"
+              />
+              <Image
+                src={`/icons/${link.iconName}-${isActive ? "highlight" : "white"}.svg`}
                 alt={link.label}
-                width={20}
-                height={20}
-                className={cx(!isActive ? "ml-9" : "")}
+                width={24}
+                height={24}
               />
               <span
                 className={cx(
-                  "text-lg lg:text-xl font-semibold",
-                  isActive ? "text-primary" : "text-highlight",
+                  "font-sans text-lg lg:text-xl font-semibold",
+                  isActive ? "text-highlight" : "text-white",
                 )}
               >
                 {link.label}

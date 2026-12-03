@@ -1,11 +1,12 @@
 import { Cell, CellPos } from "./grid";
-import { Player, PlayerWithUser } from "./player";
+import { Player, PlayerPosition, PlayerType, PlayerWithUser } from "./player";
 
 export enum MatchStatus {
   WAITING = "WAITING",
   PLAYING = "PLAYING",
   FINISHED = "FINISHED",
   CANCELLED = "CANCELLED",
+  CHARACTER_SELECTION = "CHARACTER_SELECTION",
 }
 
 export enum MoveDirection {
@@ -15,10 +16,15 @@ export enum MoveDirection {
   RIGHT = "RIGHT",
 }
 
+export type GameStatePlayer =
+  | { id: string; type: PlayerType.HERO; pos?: PlayerPosition }
+  | { id: string; type: PlayerType.MONSTER; pos?: PlayerPosition[] };
+
 export interface MatchState {
   currentTurnPlayerId: string;
   grid: Cell[][];
-  player: Player;
+  player: GameStatePlayer;
+  enemy?: GameStatePlayer;
   round: number;
 }
 
@@ -55,7 +61,7 @@ export type Match = {
 export type GetMatchResponse = {
   match: {
     id: string;
-    status: string;
+    status: MatchStatus;
   };
   players: PlayerWithUser[];
 };
@@ -93,3 +99,9 @@ export type JoinMatchResult =
       message: string;
       status: number;
     };
+
+export type CancelMatchResult = {
+  success: boolean;
+  message: string;
+  status: number;
+};

@@ -14,12 +14,8 @@ export default function MainLayout({
   const { userIsLoggedIn, loading } = useAuth();
 
   useEffect(() => {
-    if (!loading && !userIsLoggedIn) redirect("/signup");
+    if (!loading && !userIsLoggedIn) redirect("/");
   }, [loading, userIsLoggedIn]);
 
-  return (
-    <main className="min-h-screen bg-background text-foreground">
-      {loading ? <LoadingSpinner /> : children}
-    </main>
-  );
+  return <>{loading ? <LoadingSpinner /> : children}</>;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -43,12 +44,10 @@ export default function SigninPage() {
 
   return (
     <>
-      <h1 className="font-display text-2xl/7 lg:text-5xl/14 text-primary uppercase tracking-[0.08em]">
-        Sign in
-      </h1>
-
+      <Image src="/logos/logo_sm.png" alt="Logo" width={193} height={120} />
+      <h1 className="w-full text-white font-sans text-4xl font-bold text-center">LOG IN</h1>
       <form
-        className="w-full max-w-100 flex flex-col items-center justify-center gap-4 mt-12"
+        className="w-full max-w-100 mx-auto flex flex-col items-center justify-center gap-6 mt-12"
         onSubmit={handleSubmit(onSubmit)}
       >
         <Input
@@ -75,22 +74,22 @@ export default function SigninPage() {
             required: "Password is required",
           })}
         />
-
-        <Button
-          className="mt-4 w-full"
-          disabled={isSubmitting || !isValid}
-          type="submit"
-          isLoading={isSubmitting}
-        >
-          Log in
-        </Button>
-
-        <p className="text-center text-sm leading-none">
-          <span className="text-foreground">New here?</span>{" "}
-          <Link className="text-highlight" href="/signup">
-            Create an account
-          </Link>
-        </p>
+        <div className="flex flex-col w-full gap-3">
+          <Button
+            className="w-full"
+            disabled={isSubmitting || !isValid}
+            type="submit"
+            isLoading={isSubmitting}
+          >
+            SUBMIT
+          </Button>
+          <p className="text-white font-sans text-sm text-center">
+            <span className="text-foreground">New here?</span>{" "}
+            <Link className="text-highlight font-bold" href="/signup">
+              Create an account
+            </Link>
+          </p>
+        </div>
       </form>
     </>
   );

@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import Header from "@/components/feature/Header";
 import Button from "@/components/ui/Button";
 import { LoadingSpinner } from "@/components/ui/Loading";
 import { GET_PLAYER_ACTIVE_MATCH_ENDPOINT } from "@/constants/endpoint";
@@ -13,7 +12,7 @@ import useApi from "@/hooks/useApi";
 import { PlayerWithActiveMatch } from "@/models/player";
 import { createMatch } from "@/services/match";
 
-export default function HomePage() {
+export default function LobbyPage() {
   const router = useRouter();
   const { user } = useAuth();
 
@@ -51,34 +50,27 @@ export default function HomePage() {
 
   return (
     <>
-      <Header />
       {playerLoading ? (
         <LoadingSpinner />
       ) : (
         <section className="mx-auto flex w-full max-w-300 flex-col items-center justify-start text-center py-10 lg:py-18 px-6 sm:px-0">
           {player ? (
             <>
-              <h1 className="font-display text-2xl/7 lg:text-5xl/14 text-primary uppercase tracking-[0.08em]">
-                Return to your game
-              </h1>
+              <h2 className="text-2xl font-bold text-white mb-16 uppercase">Return to your game</h2>
               <Button
-                className="mt-4 w-full max-w-62.5 mt-12"
                 variant="primary"
                 disabled={isLoading}
                 type="button"
                 isLoading={isLoading}
                 onClick={() => router.push(`/lobby/${player.match.id}`)}
               >
-                Play Now!
+                PLAY NOW
               </Button>
             </>
           ) : (
             <>
-              <h1 className="font-display text-2xl/7 lg:text-5xl/14 text-primary uppercase tracking-[0.08em]">
-                Start New Game
-              </h1>
+              <h2 className="text-2xl font-bold text-white mb-16 uppercase">Start New Game</h2>
               <Button
-                className="mt-4 w-full max-w-62.5 mt-12"
                 variant="primary"
                 disabled={isLoading}
                 type="button"

@@ -44,13 +44,13 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   return (
     <label className="w-full flex flex-col text-left gap-2">
-      <span className="text-xl/7 lg:text-2xl/8 text-foreground">{label}</span>
+      <span className="text-white font-pixel text-lg/7">{label}</span>
       <div className="relative">
         <input
           ref={ref}
           autoComplete={autoComplete}
-          className={`h-10 w-full max-w-100 rounded-lg border bg-foreground px-4 text-base text-black outline-none transition-colors placeholder:text-gray focus:border-highlight ${
-            error ? "border-error" : "border-border"
+          className={`h-10 w-full rounded-xs border-2 bg-background px-4 text-base text-white transition-colors placeholder:text-gray-100 hover:border-highlight focus:border-highlight active:border-highlight ${
+            error ? "border-danger" : "border-gray-100"
           } ${isPassword ? "pr-10" : ""}`}
           defaultValue={defaultValue}
           id={id}
@@ -71,15 +71,15 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             <Image
               alt=""
               aria-hidden="true"
-              className="size-3.5"
-              src={`/icons/${showPassword ? "lock-open" : "lock"}.svg`}
-              width={14}
-              height={14}
+              className="size-6"
+              src={`/icons/${showPassword ? "visible" : "invisible"}.svg`}
+              width={24}
+              height={24}
             />
           </button>
         ) : null}
       </div>
-      {error ? <span className="mt-1 block text-sm text-error">{error}</span> : null}
+      {error ? <span className="text-danger font-sans font-bold block">{error}</span> : null}
     </label>
   );
 });

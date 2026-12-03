@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { useGameSocket } from "@/context/GameSocketContext";
-import { MatchFinishedEvent, MatchState, MoveDirection } from "@/models/match";
+import { MatchFinishedEvent, MatchState } from "@/models/match";
+import { PlayerPosition } from "@/models/player";
 
 interface UseGameProps {
   matchId: string | undefined;
@@ -14,7 +15,11 @@ function useGame({ matchId, onFinished, onCancelled }: UseGameProps) {
   const onFinishedRef = useRef(onFinished);
   const onCancelledRef = useRef(onCancelled);
 
-  const [matchState, setMatchState] = useState<MatchState | undefined>(undefined);
+  const [gameState, setGameState] = useState<{
+    matchId: string;
+    state: MatchState;
+  }>();
+  const matchState = gameState && gameState.matchId === matchId ? gameState.state : undefined;
 
   const emitPosition = useCallback(
     (column: number) => {
@@ -28,45 +33,71 @@ function useGame({ matchId, onFinished, onCancelled }: UseGameProps) {
   );
 
   const emitAttack = useCallback(
-    (row: number, column: number) => {
+    (pos: PlayerPosition[]) => {
       if (!socket || !matchId) return;
 
       socket.emit("attack", {
-        row,
-        column,
+        pos,
+      });
+    },
+    [matchId, socket],
+  );
+
+  const emitFlashlight = useCallback(
+    (pos: PlayerPosition[]) => {
+      if (!socket || !matchId) return;
+
+      socket.emit("flashlight", {
+        pos,
       });
     },
     [matchId, socket],
   );
 
   const emitMove = useCallback(
-    (direction: MoveDirection) => {
+    (pos: PlayerPosition[]) => {
       if (!socket || !matchId) return;
 
       socket.emit("move", {
-        direction,
+        pos,
       });
     },
     [matchId, socket],
   );
 
-  const emitSurrender = useCallback(() => {
-    if (!socket || !matchId) return;
+  const emitSurrender = useCallback((): Promise<boolean> => {
+    if (!socket?.connected || !matchId) return Promise.resolve(false);
 
-    socket.emit("surrender");
+    return new Promise((resolve) => {
+      socket
+        .timeout(10000)
+        .emit("surrender", (error: Error | null, response?: { success: boolean }) => {
+          resolve(!error && response?.success === true);
+        });
+    });
   }, [matchId, socket]);
 
   useEffect(() => {
     if (!socket || !matchId) return;
 
+    let active = true;
+    const updateState = (state: MatchState) => {
+      if (!active) return;
+      setGameState((current) =>
+        current?.matchId === matchId && current.state.round > state.round
+          ? current
+          : { matchId, state },
+      );
+    };
+
     const handleGetGameState = () => {
       socket.emit("getGameState", (state: MatchState) => {
-        setMatchState(state);
+        updateState(state);
       });
     };
 
     const handleMatchUpdated = (state: MatchState) => {
-      setMatchState(state);
+      updateState(state);
     };
 
     const handleFinished = (data: MatchFinishedEvent) => {
@@ -83,6 +114,7 @@ function useGame({ matchId, onFinished, onCancelled }: UseGameProps) {
     socket.on("gameReady", handleGetGameState);
 
     return () => {
+      active = false;
       socket.off("matchUpdated", handleMatchUpdated);
       socket.off("matchFinished", handleFinished);
       socket.off("matchCancelled", handleCancelled);
@@ -99,6 +131,7 @@ function useGame({ matchId, onFinished, onCancelled }: UseGameProps) {
     isPlayerTurn: matchState?.currentTurnPlayerId === matchState?.player.id,
     position: emitPosition,
     attack: emitAttack,
+    flashlight: emitFlashlight,
     move: emitMove,
     surrender: emitSurrender,
   };

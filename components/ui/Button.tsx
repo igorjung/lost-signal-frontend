@@ -1,6 +1,8 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "link";
+import { LoadingSpinner } from "./Loading";
+
+type ButtonVariant = "primary" | "danger";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
@@ -9,30 +11,26 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-foreground hover:opacity-80 focus-visible:outline-primary",
-  secondary: "bg-secondary text-foreground hover:opacity-80 focus-visible:outline-primary",
-  link: "bg-transparent p-0 text-highlight hover:text-foreground focus-visible:outline-primary",
+  primary: "bg-highlight font-sans text-black hover:opacity-80 focus-visible:outline-primary",
+  danger: "bg-danger font-sans text-white hover:opacity-80 focus-visible:outline-primary",
 };
 
 const Button = ({
   className = "",
   children,
   type = "button",
-  variant = "secondary",
+  variant = "primary",
   isLoading = false,
   ...props
 }: ButtonProps) => {
   return (
     <button
-      className={`inline-flex h-10 items-center justify-center rounded-lg px-4 text-lg/6 lg:text-xl/7 font-semibold leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-60 cursor-pointer ${variantClasses[variant]} ${className}`}
+      className={`w-full max-w-100 h-10 flex items-center justify-center rounded-xs text-lg font-bold transition-colors disabled:cursor-not-allowed
+ disabled:bg-gray-100 disabled:text-600 disabled:opacity-20 cursor-pointer uppercase ${variantClasses[variant]} ${className}`}
       type={type}
       {...props}
     >
-      {isLoading ? (
-        <div className="size-5 animate-spin rounded-full border-3 border-white border-t-transparent"></div>
-      ) : (
-        children
-      )}
+      {isLoading ? <LoadingSpinner /> : children}
     </button>
   );
 };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { createContext, ReactNode, useContext, useEffect } from "react";
+import { createContext, ReactNode, useContext, useEffect, useMemo } from "react";
 import { Socket } from "socket.io-client";
 
 import { getGameSocket } from "@/helpers/socket/gameSocket";
@@ -18,12 +18,19 @@ export function GameSocketProvider({ children }: { children: ReactNode }) {
   const { userIsLoggedIn } = useAuth();
   const { id: matchId } = useParams<{ id: string }>();
 
-  const socket = userIsLoggedIn ? getGameSocket(matchId) : null;
+  const socket = useMemo(
+    () => (userIsLoggedIn ? getGameSocket(matchId) : null),
+    [userIsLoggedIn, matchId],
+  );
 
   useEffect(() => {
     if (!socket) return;
 
     if (!socket.connected) socket.connect();
+
+    return () => {
+      socket.disconnect();
+    };
   }, [socket]);
 
   return (

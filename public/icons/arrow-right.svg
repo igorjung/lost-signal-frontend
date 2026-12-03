@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="#d96941" d="M224 160C241.7 160 256 145.7 256 128C256 110.3 241.7 96 224 96L160 96C107 96 64 139 64 192L64 448C64 501 107 544 160 544L224 544C241.7 544 256 529.7 256 512C256 494.3 241.7 480 224 480L160 480C142.3 480 128 465.7 128 448L128 192C128 174.3 142.3 160 160 160L224 160zM566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L438.6 169.3C426.1 156.8 405.8 156.8 393.3 169.3C380.8 181.8 380.8 202.1 393.3 214.6L466.7 288L256 288C238.3 288 224 302.3 224 320C224 337.7 238.3 352 256 352L466.7 352L393.3 425.4C380.8 437.9 380.8 458.2 393.3 470.7C405.8 483.2 426.1 483.2 438.6 470.7L566.6 342.7z"/></svg>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="64" height="64" fill="url(#pattern0_103_215)"/>
+<defs>
+<pattern id="pattern0_103_215" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_103_215" transform="scale(0.015625)"/>
+</pattern>
+<image id="image0_103_215" width="64" height="64" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAXNJREFUeJzt2l1OwkAUBeBzW59MkA0UG6NdBLoOcBnqRlwILAT3QE2osoL6PtcHk8b+kFqs3pY53xMZSufkht7OFAAiIiIiIiIPiXWAQ3Z5eiuQx9KgqsbTm/s+5znr82R9CgQzVV2UBgWu93n6PuHYsADWAawNtgc4xbtA1qVBVc0+tovqsWGITXSe7I+ZZ7B3gUOyPNXaoOgyniTrhsNbeX8JsADWAax5X4DRNcEmWf66AiqrRsg6vrhetn3W+28AC2AdwJr3BSia4C7fzgXBk2WY4+kcQFQZ3AOyaTraqXu+miYvwLe9gAhmqO6/xy2q3xm+BAFWxev/yzNMLIB1AGtFD9Cm/fdodGyCTotnB1wK/1WosWABrANY874Ao2uCfCjaMxbAOoA17wsw2J/Gsjy9A+Sh9oa42uouDNG45P2JwRZAVC5Vavt5jSdJ6/K2C+8vARbAOkBH9UXQLw22B6joGxr+H2AUh4iIiIiI6LR8At43W2t8E7HpAAAAAElFTkSuQmCC"/>
+</defs>
+</svg>

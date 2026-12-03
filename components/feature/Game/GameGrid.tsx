@@ -1,120 +1,119 @@
-import Image from "next/image";
+import { useMemo, useState } from "react";
 
 import GameGridCell from "@/components/feature/Game/GameGridCell";
-import cx from "@/helpers/classnameCombination";
-import { Cell, CellPos, CellStatus } from "@/models/grid";
+import gameGridEntities from "@/helpers/gameGridEntities";
+import {
+  getMonsterMovePreview,
+  getMonsterMoveSet,
+  getMonsterOccupiedCells,
+  isMonsterMoveCellEnabled,
+} from "@/helpers/monsterMovement";
+import { CellPos } from "@/models/grid";
 import { MatchState } from "@/models/match";
-import { PlayerType } from "@/models/player";
+import { PlayerType, PlayerWithUser } from "@/models/player";
+
+import GameGridEntity from "./GameGridEntity";
 
 interface GameGridProps {
-  isEnabled: boolean;
   matchState: MatchState;
-  selectedCell?: CellPos;
-  onSelectCell: (row: number, col: number) => void;
+  players: PlayerWithUser[];
+  selectedCells: CellPos[];
+  isEnabled: boolean;
+  onSelectCell?: (cells: CellPos[]) => void;
 }
 
-const GameGrid = ({ isEnabled, matchState, selectedCell, onSelectCell }: GameGridProps) => {
-  const { grid, player } = matchState;
+export default function GameGrid({
+  matchState,
+  players,
+  selectedCells,
+  isEnabled,
+  onSelectCell,
+}: GameGridProps) {
+  const { grid } = matchState;
+  const entities = gameGridEntities(matchState);
+  const columns = grid[0]?.length ?? 0;
+  const [hoveredCell, setHoveredCell] = useState<CellPos | null>(null);
 
-  const handleCellClick = (row: number, col: number) => {
-    onSelectCell(row, col);
-  };
+  const moveSet = useMemo(() => getMonsterMoveSet(matchState, players), [matchState, players]);
 
-  const getAvailableCells = () => {
-    const cells = new Set<string>();
-    let isMonster = false;
-    let playerRow = 0;
-    let playerColumn = 0;
+  const monsterEntity = entities.find((entity) => entity.type === PlayerType.MONSTER);
 
-    if (!grid.length || !player) return cells;
+  const occupiedCells = useMemo(() => {
+    if (!monsterEntity) return [];
 
-    if (player.type === PlayerType.MONSTER) {
-      isMonster = true;
-      playerRow = player.pos.row;
-      playerColumn = player.pos.column;
+    return getMonsterOccupiedCells(monsterEntity);
+    // eslint-disable-next-line react-hooks/preserve-manual-memoization
+  }, [monsterEntity]);
+
+  const previewCells = useMemo(() => {
+    if (!hoveredCell || !isEnabled) return [];
+
+    if (!isMonsterMoveCellEnabled(hoveredCell, occupiedCells, moveSet, grid)) {
+      return [];
     }
 
-    if (isMonster && matchState.round === 0) {
-      grid[0].forEach((cell, colIndex) => {
-        const isEmpty = cell.status === CellStatus.EMPTY;
-        if (isEmpty) cells.add(`${0}-${colIndex}`);
-      });
-      return cells;
+    return getMonsterMovePreview({
+      matchState,
+      players,
+      grid,
+      targetCell: hoveredCell,
+    });
+  }, [matchState, players, grid, hoveredCell, isEnabled, moveSet, occupiedCells]);
+
+  const highlightedCells = selectedCells.length > 0 ? selectedCells : previewCells;
+
+  const handleCellSelection = (row: number, column: number) => {
+    const targetCell = { row, column };
+
+    if (!isEnabled || !isMonsterMoveCellEnabled(targetCell, occupiedCells, moveSet, grid)) {
+      onSelectCell?.([]);
+      return;
     }
 
-    grid.forEach((row, rowIndex) => {
-      row.forEach((cell, colIndex) => {
-        const isEmpty = cell.status === CellStatus.EMPTY;
-
-        if (isMonster) {
-          const isMonsterCell = rowIndex === playerRow && colIndex === playerColumn;
-          const isAdjacent =
-            (rowIndex === playerRow && Math.abs(colIndex - playerColumn) === 1) ||
-            (colIndex === playerColumn && Math.abs(rowIndex - playerRow) === 1);
-
-          if (!isMonsterCell && isAdjacent && isEmpty) cells.add(`${rowIndex}-${colIndex}`);
-        } else if (isEmpty) cells.add(`${rowIndex}-${colIndex}`);
-      });
+    const nextSelection = getMonsterMovePreview({
+      matchState,
+      players,
+      grid,
+      targetCell,
     });
 
-    return cells;
+    onSelectCell?.(nextSelection);
   };
-
-  const getSpriteCell = (cell: Cell, rowIndex: number, colIndex: number) => {
-    if (!player) return "empty-cell";
-
-    const showMonster =
-      player.type === PlayerType.MONSTER &&
-      rowIndex === player.pos.row &&
-      colIndex === player.pos.column;
-    if (showMonster) return "monster-cell";
-
-    const showDestroyedCell = cell.status === CellStatus.DESTROYED;
-    if (showDestroyedCell) return "destroyed-cell";
-
-    return "empty-cell";
-  };
-
-  const availableCells = getAvailableCells();
 
   return (
-    <div className="flex flex-col items-center justify-center">
-      {grid.map((row, rowIndex) => (
-        <ul
-          key={rowIndex}
-          className="flex items-center justify-center border-l border-t border-highlight"
-        >
-          {row.map((cell, colIndex) => {
-            const sprite = getSpriteCell(cell, rowIndex, colIndex);
-            const isCellEnabled = isEnabled && availableCells.has(`${rowIndex}-${colIndex}`);
-            const isCellSelected = selectedCell?.row === rowIndex && selectedCell?.col === colIndex;
+    <section className="flex w-full items-center justify-center rounded-sm border-2 border-highlight p-4 sm:p-8 lg:h-123">
+      <div
+        className="relative w-full max-w-125 border-t border-l border-highlight/70"
+        style={{ aspectRatio: `${columns * 500} / ${grid.length * 420}` }}
+      >
+        {grid.map((row, rowIndex) => (
+          <div key={rowIndex} className="flex" style={{ height: `${100 / grid.length}%` }}>
+            {row.map((cell, column) => {
+              const cellPosition = { row: rowIndex, column };
 
-            return (
-              <GameGridCell
-                key={colIndex}
-                isEnabled={isCellEnabled}
-                isCellSelected={isCellSelected}
-                onSelectCell={() => handleCellClick(rowIndex, colIndex)}
-              >
-                {
-                  <Image
-                    src={`/images/${sprite}-sprite.webp`}
-                    alt={sprite}
-                    width={64}
-                    height={64}
-                    className={cx(
-                      "size-16 object-cover",
-                      isCellEnabled || sprite !== "empty-cell" ? "opacity-100" : "opacity-50",
-                    )}
-                  />
-                }
-              </GameGridCell>
-            );
-          })}
-        </ul>
-      ))}
-    </div>
+              const isMoveEnabled =
+                isEnabled && isMonsterMoveCellEnabled(cellPosition, occupiedCells, moveSet, grid);
+
+              return (
+                <GameGridCell
+                  key={`${rowIndex}-${column}`}
+                  cell={cell}
+                  row={rowIndex}
+                  column={column}
+                  isEnabled={isMoveEnabled}
+                  highlightedCells={highlightedCells}
+                  setHoveredCell={setHoveredCell}
+                  handleCellSelection={handleCellSelection}
+                />
+              );
+            })}
+          </div>
+        ))}
+
+        {entities.map((entity) => (
+          <GameGridEntity key={entity.id} entity={entity} players={players} grid={grid} />
+        ))}
+      </div>
+    </section>
   );
-};
-
-export default GameGrid;
+}
